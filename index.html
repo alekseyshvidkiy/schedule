@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Мій розклад</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: #f5f7fa;
+}
+
+/* ===== TOP PANEL ===== */
+.top-panel {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #fff;
+    padding: 10px;
+}
+
+/* CURRENT INFO */
+.current-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.current-time {
+    font-family: monospace;
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.current-lesson {
+    width: 100%;
+    background: rgba(255,255,255,0.2);
+    padding: 12px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.current-lesson-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+}
+
+.timer {
+    margin-top: 6px;
+    font-family: monospace;
+    font-size: 1.6rem;
+    font-weight: 900;
+}
+.timer.lesson { color: #2ecc71; }
+.timer.break { color: #f39c12; }
+
+/* DAY NAV */
+.day-nav {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.day-btn {
+    padding: 6px 12px;
+    border-radius: 6px;
+    border: none;
+    background: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+.day-btn.active {
+    background: #fff;
+    color: #5a4fcf;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #eef1f4;
+    font-size: 0.9rem;
+}
+
+.lesson-number,
+.time-cell,
+.lesson-cell {
+    font-weight: 800;
+}
+
+.break-row {
+    color: #e67e22;
+    font-size: 0.8rem;
+    text-align: right;
+}
+
+.current-lesson-row {
+    background: #d4edda;
+    border-left: 4px solid #28a745;
+}
+.current-break-row {
+    background: #ffeaa7;
+    border-left: 4px solid #f39c12;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-panel">
+    <div class="current-info">
+        <div>
+            <div id="current-date"></div>
+            <div class="current-time" id="current-time"></div>
+        </div>
+
+        <div class="current-lesson">
+            <div style="font-size:.7rem;opacity:.8">ПОТОЧНИЙ</div>
+            <div class="current-lesson-name" id="current-lesson-name">-</div>
+            <div id="current-lesson-time">-</div>
+            <div id="current-timer" class="timer" style="display:none"></div>
+        </div>
+    </div>
+
+    <div class="day-nav">
+        <button class="day-btn" data-day="Понеділок">ПН</button>
+        <button class="day-btn" data-day="Вівторок">ВТ</button>
+        <button class="day-btn" data-day="Середа">СР</button>
+        <button class="day-btn" data-day="Четвер">ЧТ</button>
+        <button class="day-btn" data-day="П'ятниця">ПТ</button>
+    </div>
+</div>
+
+<div id="schedule"></div>
+
+<script>
+/* JS — той самий, що в робочій версії */
+</script>
+
+</body>
+</html>
